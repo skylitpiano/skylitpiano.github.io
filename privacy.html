@@ -10,80 +10,158 @@
     color-scheme: dark;
     --night: #141a45;
     --dusk: #2d3a8c;
+    --glow: #8a9cf0;
     --star: #ffe08a;
     --ivory: #f7f4ec;
-    --soft: #c9d0ff;
-    --serif: Georgia, "Times New Roman", serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --ebony: #1a1626;
+    --gray: #9ca3af;
+    --brand: #8fa8ee;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: var(--sans); color: var(--ivory); line-height: 1.7;
-    background: linear-gradient(180deg, var(--night) 0%, var(--dusk) 100%) fixed;
-    min-height: 100vh; padding: 1.5rem 1.25rem 3rem;
+    font-family: var(--sans);
+    color: var(--ivory);
+    background: linear-gradient(180deg, var(--night) 0%, var(--dusk) 55%, #5b6ccf 100%) fixed;
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
   }
   a { color: var(--star); }
   :focus-visible { outline: 3px solid var(--star); outline-offset: 3px; }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  .back { display: inline-block; margin-bottom: 1.5rem; text-decoration: none; }
-  .back:hover { text-decoration: underline; }
-  h1 { font-family: var(--serif); font-size: clamp(2rem, 8vw, 3rem); font-style: italic; font-weight: 500; line-height: 1.1; margin-bottom: .5rem; }
-  h2 { font-family: var(--serif); font-size: 1.45rem; margin: 2rem 0 .5rem; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; width: 100%; }
+
+  header { padding: 1.1rem 0; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; letter-spacing: -0.5px; }
+  .ba { color: var(--gray); }
+  .bb { color: var(--brand); }
+  nav { display: flex; gap: 1.25rem; }
+  nav a { color: var(--ivory); text-decoration: none; padding: .25rem 0; border-bottom: 1px solid transparent; }
+  nav a:hover { border-color: var(--star); }
+
+  /* Stars */
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .stars i {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%;
+    background: var(--star); opacity: .7;
+  }
+  .stars i:nth-child(odd) { width: 2px; height: 2px; opacity: .5; }
+  .stars i.twinkle { animation: tw 3.5s ease-in-out infinite; }
+  @keyframes tw { 50% { opacity: .1; } }
+  header, main, footer { position: relative; z-index: 1; }
+
+  main { flex: 1; padding: 2rem 0 3rem; }
+  .doc { max-width: 720px; }
+  h1 {
+    font-size: clamp(2.2rem, 8vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: .5rem;
+  }
+  h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.5px; margin: 2rem 0 .5rem; }
   p, li { color: #eceeff; }
   p { margin: .6rem 0; }
   ul { margin: .6rem 0 .6rem 1.25rem; }
-  .date { color: var(--soft); font-size: .95rem; }
+  .date { color: #c9d0ff; font-size: .95rem; }
+
+  footer { padding: 1.5rem 0 2rem; text-align: center; font-size: .8rem; color: #c9d0ff; border-top: 1px solid rgba(255, 255, 255, .2); }
+  footer p { max-width: 70ch; margin-inline: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stars i.twinkle { animation: none; }
+    html { scroll-behavior: auto; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="back" href="index.html">&larr; skylitpiano</a>
 
-  <h1>Privacy Policy</h1>
-  <p class="date">Skylit Piano (Android app). Effective date: December 8, 2026</p>
+<div class="stars" id="stars" aria-hidden="true"></div>
 
-  <p>This policy explains what information the Skylit Piano app ("the app") handles and why. The app is developed by SonicCrazy ("we", "us").</p>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="ba">Skylit</span> <span class="bb">Piano</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
 
-  <!-- EDIT THIS SECTION so it matches exactly what your app really collects. -->
-  <h2>Information we collect</h2>
-  <p>The app lets you play a piano and use online features. Depending on how you use the app, we may handle:</p>
-  <ul>
-    <li><strong>Information you provide:</strong> for example a display name or username, if the app asks for one.</li>
-    <li><strong>Profile picture:</strong> if you choose to upload one, the image you select.</li>
-    <li><strong>Technical information:</strong> such as device type, Android version, app version, language and IP address, which are needed to connect to our servers and keep the app working.</li>
-    <li><strong>Usage and crash information:</strong> basic data that helps us find and fix problems.</li>
-  </ul>
-  <p>We do not collect your contacts, files, precise location or microphone recordings. We do not access your photo gallery except for the single image you choose to upload as your profile picture.</p>
+<main>
+  <div class="wrap">
+    <div class="doc">
+      <h1>Privacy Policy</h1>
+        <p class="date">Skylit Piano (Android app). Effective date: December 8, 2026</p>
 
-  <h2>Image moderation</h2>
-  <p>To keep the app safe, profile pictures you upload may be automatically checked for inappropriate content, such as nudity or graphic violence, before they are accepted. This check is done by a third-party image moderation service, to which the image is sent for analysis. The check is automated, and the image is used only for this purpose. If an image is found to be inappropriate, it is rejected and not stored.</p>
+        <p>This policy explains what information the Skylit Piano app ("the app") handles and why. The app is developed by the Skylit Piano team ("we", "us").</p>
 
-  <h2>How we use information</h2>
-  <ul>
-    <li>To run the app and its online features</li>
-    <li>To fix bugs and improve the app</li>
-    <li>To reply to your support requests</li>
-    <li>To keep the app safe and prevent misuse</li>
-  </ul>
-  <p>We do not sell your personal information.</p>
+        <!-- EDIT THIS SECTION so it matches exactly what your app really collects. -->
+        <h2>Information we collect</h2>
+        <p>The app lets you play a piano and use online features. Depending on how you use the app, we may handle:</p>
+        <ul>
+          <li><strong>Information you provide:</strong> for example a display name or username, if the app asks for one.</li>
+          <li><strong>Profile picture:</strong> if you choose to upload one, the image you select.</li>
+          <li><strong>Technical information:</strong> such as device type, Android version, app version, language and IP address, which are needed to connect to our servers and keep the app working.</li>
+          <li><strong>Usage and crash information:</strong> basic data that helps us find and fix problems.</li>
+        </ul>
+        <p>We do not collect your contacts, files, precise location or microphone recordings. We do not access your photo gallery except for the single image you choose to upload as your profile picture.</p>
 
-  <h2>Sharing</h2>
-  <p>We only share information with service providers that help us run the app (for example hosting, image storage, image moderation or crash reporting), and only as needed for that purpose. We may also share information if the law requires it.</p>
+        <h2>Image moderation</h2>
+        <p>To keep the app safe, profile pictures you upload may be automatically checked for inappropriate content, such as nudity or graphic violence, before they are accepted. This check is done by a third-party image moderation service, to which the image is sent for analysis. The check is automated, and the image is used only for this purpose. If an image is found to be inappropriate, it is rejected and not stored.</p>
 
-  <h2>Data retention and deletion</h2>
-  <p>We keep information only as long as needed for the purposes above. To ask us to delete the data linked to you, email <a href="mailto:skylitpiano@gmail.com?subject=Skylit%20Piano%20Data%20Request">skylitpiano@gmail.com</a> and we will respond as soon as we can.</p>
+        <h2>How we use information</h2>
+        <ul>
+          <li>To run the app and its online features</li>
+          <li>To fix bugs and improve the app</li>
+          <li>To reply to your support requests</li>
+          <li>To keep the app safe and prevent misuse</li>
+        </ul>
+        <p>We do not sell your personal information.</p>
 
-  <h2>Security</h2>
-  <p>We take reasonable steps to protect information, but no online service can guarantee complete security.</p>
+        <h2>Sharing</h2>
+        <p>We only share information with service providers that help us run the app (for example hosting, image storage, image moderation or crash reporting), and only as needed for that purpose. We may also share information if the law requires it.</p>
 
-  <h2>Children</h2>
-  <p>The app is not directed to children under 13, and we do not knowingly collect personal information from them. If you believe a child has given us personal information, contact us and we will delete it.</p>
+        <h2>Data retention and deletion</h2>
+        <p>We keep information only as long as needed for the purposes above. To ask us to delete the data linked to you, email <a href="mailto:skylitpiano@gmail.com?subject=Skylit%20Piano%20Data%20Request">skylitpiano@gmail.com</a> and we will respond as soon as we can.</p>
 
-  <h2>Changes to this policy</h2>
-  <p>We may update this policy. The effective date at the top shows when it was last changed.</p>
+        <h2>Security</h2>
+        <p>We take reasonable steps to protect information, but no online service can guarantee complete security.</p>
 
-  <h2>Contact</h2>
-  <p>Questions about this policy? Email <a href="mailto:skylitpiano@gmail.com?subject=Skylit%20Piano%20Privacy">skylitpiano@gmail.com</a>.</p>
-</div>
+        <h2>Children</h2>
+        <p>The app is not directed to children under 13, and we do not knowingly collect personal information from them. If you believe a child has given us personal information, contact us and we will delete it.</p>
+
+        <h2>Changes to this policy</h2>
+        <p>We may update this policy. The effective date at the top shows when it was last changed.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about this policy? Email <a href="mailto:skylitpiano@gmail.com?subject=Skylit%20Piano%20Privacy">skylitpiano@gmail.com</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 auto .25rem;font-weight:500;">&copy; Skylit Piano 2025&ndash;<span id="year">2026</span> &trade;</p>
+    <p style="margin:0 auto;font-size:.75rem;">All rights reserved &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="terms.html">Terms of Service</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var sky = document.getElementById('stars');
+  for (var s = 0; s < 45; s++) {
+    var st = document.createElement('i');
+    st.style.left = Math.random() * 100 + '%';
+    st.style.top = Math.random() * 70 + '%';
+    if (s % 3 === 0) { st.className = 'twinkle'; st.style.animationDelay = (Math.random() * 3.5) + 's'; }
+    sky.appendChild(st);
+  }
+})();
+</script>
 </body>
 </html>
