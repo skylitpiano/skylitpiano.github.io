@@ -44,14 +44,22 @@
   nav a:hover { border-color: var(--star); }
 
   /* Stars */
-  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .stars i {
-    position: absolute; width: 3px; height: 3px; border-radius: 50%;
-    background: var(--star); opacity: .7;
+    position: absolute; display: block;
+    background: var(--star);
+    /* 4-point sparkle star shape */
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    opacity: var(--o, .6);
+    animation: tw var(--d, 4s) ease-in-out var(--delay, 0s) infinite;
+    will-change: opacity, transform;
   }
-  .stars i:nth-child(odd) { width: 2px; height: 2px; opacity: .5; }
-  .stars i.twinkle { animation: tw 3.5s ease-in-out infinite; }
-  @keyframes tw { 50% { opacity: .1; } }
+  .stars i.warm { background: #fff3c4; }
+  .stars i.cool { background: #dfe6ff; }
+  @keyframes tw {
+    0%, 100% { opacity: calc(var(--o, .6) * .15); transform: scale(.65); }
+    50%      { opacity: var(--o, .6);              transform: scale(1.1); }
+  }
   header, main, footer { position: relative; z-index: 1; }
 
   main { flex: 1; padding: 2rem 0 3rem; }
@@ -73,7 +81,7 @@
   footer p { max-width: 70ch; margin-inline: auto; }
 
   @media (prefers-reduced-motion: reduce) {
-    .stars i.twinkle { animation: none; }
+    .stars i { animation: none; }
     html { scroll-behavior: auto; }
   }
 </style>
@@ -171,14 +179,30 @@
 <script>
 (function () {
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Stars: many sizes (far = tiny and dim, near = bigger and bright), all twinkle randomly
   var sky = document.getElementById('stars');
-  for (var s = 0; s < 45; s++) {
+  var STAR_COUNT = 160;
+  var frag = document.createDocumentFragment();
+  for (var s = 0; s < STAR_COUNT; s++) {
     var st = document.createElement('i');
-    st.style.left = Math.random() * 100 + '%';
-    st.style.top = Math.random() * 70 + '%';
-    if (s % 3 === 0) { st.className = 'twinkle'; st.style.animationDelay = (Math.random() * 3.5) + 's'; }
-    sky.appendChild(st);
+    var r = Math.random();
+    var size, op;
+    if (r < 0.60)      { size = 4 + Math.random() * 3;  op = 0.35 + Math.random() * 0.25; } // far
+    else if (r < 0.88) { size = 7 + Math.random() * 5;  op = 0.55 + Math.random() * 0.25; } // middle
+    else               { size = 12 + Math.random() * 8; op = 0.8 + Math.random() * 0.2;   } // near
+    st.style.width = size + 'px';
+    st.style.height = size + 'px';
+    st.style.left = (Math.random() * 100) + '%';
+    st.style.top = (Math.random() * 88) + '%';
+    st.style.setProperty('--o', op.toFixed(2));
+    st.style.setProperty('--d', (2 + Math.random() * 5).toFixed(2) + 's');
+    st.style.setProperty('--delay', (-Math.random() * 6).toFixed(2) + 's');
+    var c = Math.random();
+    if (c < 0.25) st.className = 'warm'; else if (c < 0.5) st.className = 'cool';
+    frag.appendChild(st);
   }
+  sky.appendChild(frag);
 })();
 </script>
 </body>
