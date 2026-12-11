@@ -250,7 +250,7 @@
           <span id="downloadLabel">Coming soon on Android</span>
         </a>
         <p class="get-note" id="downloadNote">The download link will appear here when the app is live.</p>
-        <p class="dl-count" id="dlCount" hidden><strong id="dlNum">0</strong> downloads</p>
+        <p class="dl-count" id="dlCount"><strong id="dlNum">0</strong> downloads</p>
       </div>
     </div>
   </section>
@@ -325,8 +325,10 @@
     countNum.textContent = n.toLocaleString('en-US');
     countBox.hidden = false;
   }
+  // Count hamesha nazar aata hai: load hone tak ya counter na milne par 0 dikhta hai
   fetch(COUNTER_URL + '/').then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) { if (d) showCount(d.count); }).catch(function () {});
+    .then(function (d) { showCount(d && typeof d.count === 'number' ? d.count : 0); })
+    .catch(function () {});
 
   var counted = false;
   function countDownload() {          // sirf tab call hota hai jab download sach mein start ho chuka ho
