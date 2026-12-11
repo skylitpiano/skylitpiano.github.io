@@ -21,13 +21,17 @@
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
   body {
     font-family: var(--sans);
     color: var(--ivory);
     background: linear-gradient(180deg, var(--night) 0%, var(--dusk) 55%, #5b6ccf 100%) fixed;
     line-height: 1.65;
     min-height: 100vh;
+    text-align: center;
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-wrap: anywhere;
     display: flex; flex-direction: column;
   }
   a { color: var(--star); }
@@ -35,16 +39,16 @@
   .wrap { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; width: 100%; }
 
   header { padding: 1.1rem 0; }
-  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  header .wrap { display: flex; justify-content: center; align-items: center; gap: .5rem 1.5rem; flex-wrap: wrap; text-align: center; }
   .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; letter-spacing: -0.5px; }
   .ba { color: var(--gray); }
   .bb { color: var(--brand); }
-  nav { display: flex; gap: 1.25rem; }
+  nav { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; }
   nav a { color: var(--ivory); text-decoration: none; padding: .25rem 0; border-bottom: 1px solid transparent; }
   nav a:hover { border-color: var(--star); }
 
    /* Stars */
-  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; z-index: 0; overflow: hidden; }
   .stars i {
     position: absolute; display: block;
     background: #ffffff;
@@ -62,7 +66,7 @@
   header, main, footer { position: relative; z-index: 1; }
 
   main { flex: 1; padding: 2rem 0 3rem; }
-  .doc { max-width: 720px; }
+  .doc { max-width: 720px; margin: 0 auto; text-align: center; }
   h1 {
     font-size: clamp(2.2rem, 8vw, 3.25rem);
     font-weight: 700;
@@ -73,7 +77,8 @@
   h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.5px; margin: 2rem 0 .5rem; }
   p, li { color: #eceeff; }
   p { margin: .6rem 0; }
-  ul { margin: .6rem 0 .6rem 1.25rem; }
+  ul { list-style: none; margin: .6rem 0; padding: 0; }
+  li { margin: .4rem 0; }
   .date { color: #c9d0ff; font-size: .95rem; }
 
   footer { padding: 1.5rem 0 2rem; text-align: center; font-size: .8rem; color: #c9d0ff; border-top: 1px solid rgba(255, 255, 255, .2); }
@@ -178,41 +183,46 @@
 <script>
 (function () {
 
-   // Stars: spaced apart, white, different sizes, random twinkle
+   // Stars: fixed positions (seeded random). Never reshuffle on reload, resize or scroll.
   var sky = document.getElementById('stars');
-  var W = window.innerWidth, H = window.innerHeight * 0.88;
-  var MIN_GAP = 46;                                   // stars ke darmiyan kam az kam fasla (px)
-  var STAR_COUNT = Math.min(160, Math.round(W * H / 6500));
+  var seed = 20261209;
+  function rnd() {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  }
+  var VW = 1000, VH = 720, MIN_GAP = 52, STAR_COUNT = 90;   // fixed virtual sky, positions saved as %
   var placed = [];
   var frag = document.createDocumentFragment();
 
   for (var s = 0; s < STAR_COUNT; s++) {
     var x, y, ok = false;
     for (var tries = 0; tries < 60 && !ok; tries++) {
-      x = Math.random() * W;
-      y = Math.random() * H;
+      x = rnd() * VW;
+      y = rnd() * VH;
       ok = placed.every(function (p) {
         var dx = p[0] - x, dy = p[1] - y;
         return dx * dx + dy * dy >= MIN_GAP * MIN_GAP;
       });
     }
-    if (!ok) continue;                                // jagah na mile to ye star chhor do
+    if (!ok) continue;
     placed.push([x, y]);
 
     var st = document.createElement('i');
-    var r = Math.random();
+    var r = rnd();
     var size, op;
-    if (r < 0.60)      { size = 4 + Math.random() * 3;  op = 0.35 + Math.random() * 0.25; } // far
-    else if (r < 0.88) { size = 7 + Math.random() * 5;  op = 0.55 + Math.random() * 0.25; } // middle
-    else               { size = 12 + Math.random() * 8; op = 0.8 + Math.random() * 0.2;   } // near
+    if (r < 0.60)      { size = 4 + rnd() * 3;  op = 0.35 + rnd() * 0.25; } // far
+    else if (r < 0.88) { size = 7 + rnd() * 5;  op = 0.55 + rnd() * 0.25; } // middle
+    else               { size = 12 + rnd() * 8; op = 0.8 + rnd() * 0.2;   } // near
     st.style.width = size + 'px';
     st.style.height = size + 'px';
-    st.style.left = (x / W * 100) + '%';
-    st.style.top = (y / window.innerHeight * 100) + '%';
+    st.style.left = (x / VW * 100).toFixed(2) + '%';
+    st.style.top = (y / VH * 100).toFixed(2) + '%';
     st.style.setProperty('--o', op.toFixed(2));
-    st.style.setProperty('--d', (2 + Math.random() * 5).toFixed(2) + 's');
-    st.style.setProperty('--delay', (-Math.random() * 6).toFixed(2) + 's');
-    if (Math.random() < 0.25) st.className = 'cool';  // halka neela-safed
+    st.style.setProperty('--d', (2 + rnd() * 5).toFixed(2) + 's');
+    st.style.setProperty('--delay', (-rnd() * 6).toFixed(2) + 's');
+    if (rnd() < 0.25) st.className = 'cool';
     frag.appendChild(st);
   }
   sky.appendChild(frag);
